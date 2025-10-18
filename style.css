@@ -1,0 +1,321 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* ✅ Mobile uchun padding qo'shildi */
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 500px; /* ✅ Maksimum eni */
+}
+
+h1 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+/* ✅ Mobile uchun sarlavha o'lchami */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+}
+
+.game-mode {
+    margin-bottom: 20px;
+}
+
+.game-mode button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.game-mode button.active {
+    background: #6C63FF;
+    transform: scale(1.05);
+}
+
+.game-mode button:hover {
+    background: #6C63FF;
+}
+
+/* ✅ Mobile uchun game-mode tugmalari */
+@media (max-width: 480px) {
+    .game-mode {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .game-mode button {
+        margin: 0;
+        padding: 12px;
+    }
+}
+
+.game-info {
+    margin-bottom: 20px;
+}
+
+.status {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* ✅ Mobile uchun status matni */
+@media (max-width: 480px) {
+    .status {
+        font-size: 1.3rem;
+    }
+}
+
+.scores {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    color: white;
+    font-size: 1rem;
+}
+
+/* ✅ Mobile uchun scores paneli */
+@media (max-width: 480px) {
+    .scores {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    justify-content: center; /* ✅ Markazga joylashtirish */
+}
+
+/* ✅ Tablet uchun doska */
+@media (max-width: 768px) {
+    .board {
+        grid-template-columns: repeat(3, 90px);
+        grid-template-rows: repeat(3, 90px);
+        gap: 8px;
+        padding: 12px;
+    }
+}
+
+/* ✅ Mobile uchun doska */
+@media (max-width: 480px) {
+    .board {
+        grid-template-columns: repeat(3, 80px);
+        grid-template-rows: repeat(3, 80px);
+        gap: 6px;
+        padding: 10px;
+        margin: 15px auto;
+    }
+}
+
+/* ✅ Kichik mobile uchun doska */
+@media (max-width: 360px) {
+    .board {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        gap: 5px;
+        padding: 8px;
+    }
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+/* ✅ Tablet uchun kataklar */
+@media (max-width: 768px) {
+    .cell {
+        width: 90px;
+        height: 90px;
+        font-size: 2.2rem;
+    }
+}
+
+/* ✅ Mobile uchun kataklar */
+@media (max-width: 480px) {
+    .cell {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+}
+
+/* ✅ Kichik mobile uchun kataklar */
+@media (max-width: 360px) {
+    .cell {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.cell.x {
+    color: #ff6b6b;
+}
+
+.cell.o {
+    color: #4ecdc4;
+}
+
+.cell.winner {
+    background: rgba(76, 175, 80, 0.3);
+    animation: pulse 1s infinite;
+}
+
+.cell.bot-move {
+    background: rgba(255, 193, 7, 0.3);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* ✅ Tugmalar qatorga sig'masa yangi qatorga */
+    gap: 10px; /* ✅ Tugmalar orasiga bo'shliq */
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #6C63FF;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1; /* ✅ Tugmalar teng kenglikda */
+    min-width: 140px; /* ✅ Minimum kenglik */
+}
+
+/* ✅ Mobile uchun tugmalar */
+@media (max-width: 480px) {
+    .controls {
+        flex-direction: column;
+    }
+    
+    button {
+        min-width: auto;
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+
+button:hover {
+    background: #5a52d5;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ✅ Container uchun responsive sozlamalar */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+        margin: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 15px;
+        margin: 5px;
+        border-radius: 15px;
+    }
+    
+    body {
+        padding: 10px;
+        align-items: flex-start; /* ✅ Yuqoridan boshlash */
+        min-height: calc(100vh - 20px);
+    }
+}
+
+/* ✅ Landscape mode (telefon yotgan holat) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .container {
+        padding: 15px;
+        max-width: 90%;
+    }
+    
+    .board {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        margin: 10px auto;
+    }
+    
+    .cell {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    
+    .game-info {
+        margin-bottom: 10px;
+    }
+}
